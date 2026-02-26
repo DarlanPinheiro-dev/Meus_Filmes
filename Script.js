@@ -15,19 +15,19 @@ fetch('https://api.themoviedb.org/3/movie/popular?language=en-US&page=1', {
         const container = document.getElementById('featuredMovies');
         container.innerHTML = '';
 
-        const cardsMovies = data.results.map(function (i) {
-            const card = `
+        const cardsMovies = data.results.map(function (i) { //constante que recebe o resultado do map, onde cada item do array é representado por "i"
+            const card = ` 
             <div class="col-6 col-sm-4 col-md-3 mb-4">
                 <div class="movie-card">
                     <img src="https://media.themoviedb.org/t/p/w440_and_h660_face/${i.poster_path}"
                         class="card-img-top" alt="${i.original_title}">
                     <div class="card-body movie-info">
                         <div class="movie-title">${i.original_title}</div>
-                        <div class="movie-date">${i.release_date}</div>
+                        <div class="movie-date">${formatDate(i.release_date)}</div>
                     </div>
                 </div>
             </div>`
-            console.log(card)
+            console.log(card) //imprime o card no console para verificar se está correto
 
             //adiciona o card dentro do container dos filmes lado a lado sem apagar o conteúdo anterior
             container.innerHTML += card;
@@ -66,7 +66,14 @@ fetch('https://api.themoviedb.org/3/movie/popular?language=en-US&page=1', {
             container.appendChild(card);
         }) */
 
+
+
     })
     .catch(function (error) {
         console.error('Error:', error);
     });
+
+        const formatDate = (dateString) => {
+        const [year, month, day] = dateString.split('-');
+        return `${day}/${month}/${year}`;
+    };
